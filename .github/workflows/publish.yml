@@ -14,11 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Validate Gradle wrapper
-        uses: gradle/wrapper-validation-action@v1
+        uses: gradle/actions/wrapper-validation@v6
       - name: Set up JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6.2.0
         with:
           distribution: temurin
           java-version: 25
@@ -27,7 +27,7 @@ jobs:
         env:
           PRISMSHOT_VERSION: ${{ github.event.release.tag_name }}
       - name: Upload Release Artifact
-        uses: softprops/action-gh-release@v1
+        uses: actions/upload-artifact@v7.0.2
         with:
           files: build/libs/prismshot-${{ github.event.release.tag_name }}.jar
           tag_name: ${{ github.event.release.tag_name }}
