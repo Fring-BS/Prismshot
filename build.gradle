@@ -77,7 +77,7 @@ publishMods {
 
     curseforge {
         accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
-        projectId = "404870"
+        projectId = "1589840"
         minecraftVersions.add(minecraft_version)
 
         requires("fabric-api")
@@ -87,7 +87,7 @@ publishMods {
 
     modrinth {
         accessToken = providers.environmentVariable("MODRINTH_API_KEY")
-        projectId = "3qsfQtE9"
+        projectId = "QNfn4nsy"
         minecraftVersions.add(minecraft_version)
 
         requires { slug = "fabric-api" }
