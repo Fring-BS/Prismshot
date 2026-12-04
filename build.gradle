@@ -6,7 +6,6 @@ plugins {
 group = "me.fring"
 version = System.getenv("PRISMSHOT_VERSION") ?: "${mod_version}-fabric-${minecraft_version}"
 
-String minecraft_version = "${minecraft_version}"
 
 repositories {
     maven {
