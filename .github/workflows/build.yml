@@ -16,12 +16,12 @@ jobs:
 
       - name: Validate Gradle wrapper
         uses: gradle/wrapper-validation-action@v1
-      - name: Set up JDK 21
+      - name: Set up JDK 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
-      - name: Use Gradle cache for faster buildsF
+          java-version: 25
+      - name: Use Gradle cache for faster builds
         uses: actions/cache@v3
         with:
           path: ~/.gradle/caches
