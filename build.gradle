@@ -1,18 +1,10 @@
-buildscript {
-    repositories {
-        maven { url = "https://maven.fabricmc.net/" }
-        mavenCentral()
-        gradlePluginPortal()
-    }
-    dependencies {
-        classpath("net.fabricmc:fabric-loom:1.9.2")
-    }
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.18.4'
+    id("me.modmuss50.mod-publish-plugin") version "2.2.1"
 }
 
-apply plugin: "fabric-loom"
-
 group = "me.fring"
-version = System.getenv("PRISMSHOT_VERSION") ?: "1.0.0-fabric-1.21.11"
+version = System.getenv("PRISMSHOT_VERSION") ?: "2.0.0-fabric-1.21.11"
 
 String minecraft_version = "1.21.11"
 
@@ -20,13 +12,19 @@ repositories {
     maven {
         name = "TerraformersMC"
         url = uri("https://maven.terraformersmc.com/releases/")
+
+        content {
+            includeGroup("com.terraformersmc")
+        }
     }
+
     maven {
         name = "shedaniel"
         url = uri("https://maven.shedaniel.me/")
-    }
-    flatDir {
-        dirs("libs")
+
+        content {
+            includeGroup("me.shedaniel.cloth")
+        }
     }
 }
 
