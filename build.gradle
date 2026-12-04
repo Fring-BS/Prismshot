@@ -31,14 +31,12 @@ repositories {
 }
 
 dependencies {
-    minecraft("com.mojang:minecraft:${minecraft_version}")
-    mappings(loom.officialMojangMappings())
-    modImplementation("net.fabricmc:fabric-loader:0.16.10")
+    minecraft("net.minecraft:minecraft:${minecraft_version}")
+    implementation("net.fabricmc:fabric-loader:0.20.1")
 
-    // Cloth Config and ModMenu from local libs (access widener removed from Cloth Config
-    // to work with Loom 1.9.x which requires official namespace).
-    modCompileOnly(files("libs/cloth-config-fabric-17.0.144.jar"))
-    modCompileOnly(files("libs/modmenu-12.0.0-beta.1.jar"))
+    implementation("net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11")
+    implementation("com.terraformersmc:modmenu:17.1.0-beta.1")
+    implementation("me.shedaniel.cloth:cloth-config-fabric:21.11.153")
 }
 
 java {
