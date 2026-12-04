@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "me.fring"
-version = System.getenv("PRISMSHOT_VERSION") ?: "1.2.0-fabric-26.2"
+version = System.getenv("PRISMSHOT_VERSION") ?: "2.0.0-fabric-26.2"
 
 String minecraft_version = "26.2"
 
