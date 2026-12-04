@@ -58,3 +58,41 @@ processResources {
         expand("version": project.version, "minecraft_version": minecraft_version)
     }
 }
+
+////////////////
+// mod-publish-plugin
+publishMods {
+    displayName = project.version
+    changelog = "View changelog at [the release page](https://github.com/Fring-BS/Prismshot/releases/tag/${project.version})"
+
+    if (project.version.contains("alpha")) {
+        type = ALPHA
+    } else if (project.version.contains("beta")) {
+        type = BETA
+    } else {
+        type = STABLE
+    }
+
+    file = jar.archiveFile
+    modLoaders.add("fabric")
+
+    curseforge {
+        accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+        projectId = "1589840"
+        minecraftVersions.add(minecraft_version)
+
+        requires("fabric-api")
+        optional("modmenu")
+        optional("cloth-config")
+    }
+
+    modrinth {
+        accessToken = providers.environmentVariable("MODRINTH_API_KEY")
+        projectId = "QNfn4nsy"
+        minecraftVersions.add(minecraft_version)
+
+        requires { slug = "fabric-api" }
+        optional { slug = "modmenu" }
+        optional { slug = "cloth-config" }
+    }
+}
