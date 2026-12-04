@@ -27,10 +27,11 @@ jobs:
         env:
           PRISMSHOT_VERSION: ${{ github.event.release.tag_name }}
       - name: Upload Release Artifact
-        uses: actions/upload-artifact@v7.0.2
+        uses: softprops/action-gh-release@v2
         with:
           files: build/libs/prismshot-${{ github.event.release.tag_name }}.jar
           tag_name: ${{ github.event.release.tag_name }}
+  
       - name: Upload to external sites
         run: ./gradlew curseforge modrinth
         env:
